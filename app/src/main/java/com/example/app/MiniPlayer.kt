@@ -58,8 +58,12 @@ import androidx.media3.common.Player.REPEAT_MODE_OFF
 import androidx.media3.common.Player.REPEAT_MODE_ONE
 import android.net.Uri
 import coil.compose.AsyncImage
+import com.ludwin.lumen.ui.theme.GlowOrange
+import com.ludwin.lumen.ui.theme.GlowPink
+import com.ludwin.lumen.ui.theme.GlowViolet
 import com.ludwin.lumen.ui.theme.LumenBackground
 import com.ludwin.lumen.ui.theme.LumenBackgroundGlow
+import com.ludwin.lumen.ui.theme.glass
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlin.math.max
@@ -140,13 +144,15 @@ private fun CollapsedBar(
     onExpand: () -> Unit,
     player: MusicPlayer
 ) {
+    val barShape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp)
+
     Surface(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onExpand() },
         color = Color.Transparent,
         tonalElevation = 8.dp,
-        shape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp)
+        shape = barShape
     ) {
         Row(
             modifier = Modifier
@@ -155,13 +161,14 @@ private fun CollapsedBar(
                 .background(
                     Brush.horizontalGradient(
                         listOf(
-                            MaterialTheme.colorScheme.surfaceContainerHighest,
-                            LumenBackgroundGlow,
-                            MaterialTheme.colorScheme.surfaceContainerHigh
+                            GlowViolet.copy(alpha = 0.40f),
+                            GlowPink.copy(alpha = 0.28f),
+                            GlowOrange.copy(alpha = 0.22f)
                         )
                     ),
-                    RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp)
+                    barShape
                 )
+                .glass(barShape)
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -212,6 +219,7 @@ private fun ExpandedPlayer(
 ) {
     val screenHeightDp = LocalConfiguration.current.screenHeightDp
     val expandedHeight = (screenHeightDp * 0.6f).dp
+    val panelShape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)
 
     Surface(
         modifier = Modifier
@@ -219,7 +227,7 @@ private fun ExpandedPlayer(
             .height(expandedHeight),
         color = Color.Transparent,
         tonalElevation = 12.dp,
-        shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)
+        shape = panelShape
     ) {
         Column(
             modifier = Modifier
@@ -227,13 +235,14 @@ private fun ExpandedPlayer(
                 .background(
                     Brush.verticalGradient(
                         listOf(
-                            MaterialTheme.colorScheme.surfaceContainerHighest,
-                            MaterialTheme.colorScheme.surface,
+                            GlowViolet.copy(alpha = 0.45f),
+                            LumenBackgroundGlow,
                             LumenBackground
                         )
                     ),
-                    RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)
+                    panelShape
                 )
+                .glass(panelShape)
                 .padding(horizontal = 20.dp, vertical = 8.dp)
         ) {
             Box(modifier = Modifier.fillMaxWidth()) {

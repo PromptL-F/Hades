@@ -34,7 +34,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -48,13 +47,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ludwin.lumen.data.MusicRepository
+import com.ludwin.lumen.ui.theme.AuroraBrush
+import com.ludwin.lumen.ui.theme.GlowPink
+import com.ludwin.lumen.ui.theme.GlowViolet
 import com.ludwin.lumen.ui.theme.LumenBackground
 import com.ludwin.lumen.ui.theme.LumenBackgroundGlow
-import com.ludwin.lumen.ui.theme.LumenSurfaceBright
+import com.ludwin.lumen.ui.theme.glass
 import kotlinx.coroutines.launch
 
 @Composable
@@ -77,7 +80,11 @@ fun HomeScreen(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(LumenBackground),
+            .background(
+                Brush.verticalGradient(
+                    listOf(LumenBackgroundGlow, LumenBackground, LumenBackground)
+                )
+            ),
         contentPadding = PaddingValues(bottom = 24.dp)
     ) {
         item {
@@ -186,7 +193,13 @@ private fun HeaderBlock(onCreate: () -> Unit, onOpenLibrary: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                Brush.verticalGradient(listOf(LumenBackgroundGlow, LumenBackground))
+                Brush.verticalGradient(
+                    listOf(
+                        GlowViolet.copy(alpha = 0.40f),
+                        GlowPink.copy(alpha = 0.18f),
+                        Color.Transparent
+                    )
+                )
             )
             .padding(horizontal = 20.dp, vertical = 22.dp)
     ) {
@@ -194,11 +207,10 @@ private fun HeaderBlock(onCreate: () -> Unit, onOpenLibrary: () -> Unit) {
             Box(
                 modifier = Modifier
                     .size(44.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(MaterialTheme.colorScheme.primaryContainer),
+                    .glass(14.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = Color.White)
             }
             Column(modifier = Modifier.padding(start = 12.dp)) {
                 Text("Lumen", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
@@ -244,15 +256,15 @@ private fun QuickActions(onLibrary: () -> Unit, onFavorites: () -> Unit, onShuff
 
 @Composable
 private fun ActionPill(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit, modifier: Modifier) {
-    Surface(
-        modifier = modifier.clickable(onClick = onClick),
-        shape = RoundedCornerShape(16.dp),
-        color = LumenSurfaceBright.copy(alpha = 0.65f)
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier
+            .glass(16.dp)
+            .clickable(onClick = onClick)
+            .padding(vertical = 12.dp)
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(vertical = 12.dp)) {
-            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-            Text(label, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 5.dp))
-        }
+        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+        Text(label, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 5.dp))
     }
 }
 
@@ -292,10 +304,11 @@ private fun LibraryCard(onClick: () -> Unit) {
                 .fillMaxWidth()
                 .aspectRatio(1f)
                 .clip(RoundedCornerShape(18.dp))
-                .background(Brush.linearGradient(listOf(MaterialTheme.colorScheme.primaryContainer, LumenSurfaceBright))),
+                .background(AuroraBrush)
+                .glass(18.dp),
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Filled.LibraryMusic, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(42.dp))
+            Icon(Icons.Filled.LibraryMusic, contentDescription = null, tint = Color.White, modifier = Modifier.size(42.dp))
         }
         Text("Toda la música", maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 8.dp))
         Text("Biblioteca", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -309,8 +322,7 @@ private fun CreateCard(onClick: () -> Unit) {
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(1f)
-                .clip(RoundedCornerShape(18.dp))
-                .background(LumenSurfaceBright.copy(alpha = 0.45f)),
+                .glass(18.dp),
             contentAlignment = Alignment.Center
         ) {
             Icon(Icons.Filled.Add, contentDescription = "Crear playlist", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(40.dp))
